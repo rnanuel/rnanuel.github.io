@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>强尖电影_强尖电影是什么类型_电影叙事与观影指南</title>
+<meta name="description" content="强尖电影主题站，解析强尖电影的类型特征、叙事结构与观影指南，汇集片单推荐、影评观点与观众讨论。">
+<meta name="keywords" content="强尖电影,强尖电影是什么类型,电影叙事,观影指南,片单推荐">
+<meta property="og:title" content="强尖电影_强尖电影是什么类型_电影叙事与观影指南">
+<meta property="og:description" content="强尖电影主题站，解析强尖电影的类型特征、叙事结构与观影指南，汇集片单推荐、影评观点与观众讨论。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7fb8;
+  --brand-3:#7fb6dd;
+  --accent:#e08a3c;
+  --ink:#16202b;
+  --ink-2:#41505f;
+  --line:#d8e2ec;
+  --bg:#f3f6fa;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(22,32,43,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-size:1.22rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:8px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.85rem}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink-2);font-size:.95rem;font-weight:600}
+nav a:hover,nav a.active{background:#e8f1f9;color:var(--brand);text-decoration:none}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.search{position:relative}
+.search input{
+  width:190px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;background:#fff;color:var(--ink);
+}
+.search input::placeholder{color:#8b9aa8}
+.burger{display:none;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:.95rem;cursor:pointer}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#12324f 0%,#1f4e79 55%,#2f7fb8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(224,138,60,.35),transparent 55%),
+             radial-gradient(circle at 15% 85%,rgba(127,182,221,.35),transparent 50%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 72px}
+.hero h1{font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.3;margin:0 0 16px;font-weight:900}
+.hero h1 em{font-style:normal;color:#ffd7a8}
+.hero p.lead{font-size:1.02rem;color:#dce9f4;margin:0 0 24px;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c9762a;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,138,60,.35)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:20px;
+  backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 12px;color:#ffd7a8}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.hero-stats div{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;text-align:center}
+.hero-stats strong{display:block;font-size:1.25rem;color:#fff}
+.hero-stats span{font-size:.78rem;color:#cfe1ef}
+.hero-thumb{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.3);margin-bottom:14px}
+.hero-thumb img{aspect-ratio:16/9;object-fit:cover;width:100%}
+
+/* sections */
+section{padding:56px 0}
+section.alt{background:#fff}
+.sec-head{margin-bottom:26px;max-width:62ch}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 10px;color:var(--ink)}
+.sec-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:2px;color:var(--brand-2);text-transform:uppercase;margin-bottom:8px}
+
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 2px 10px rgba(22,32,43,.04);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.05rem;margin:0;line-height:1.45}
+.card p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#e8f1f9;color:var(--brand)}
+.meta{font-size:.8rem;color:#7b8b9a;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;
+  color:var(--ink-2);cursor:pointer;transition:all .18s ease;
+}
+.mini:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mini.liked{background:#ffe9d6;color:#b8621d;border-color:#f3c6a1}
+.mini.saved{background:#e6f4ea;color:#1f6b3b;border-color:#b8dfc5}
+
+/* filter bar */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:.88rem;
+  color:var(--ink-2);cursor:pointer;font-weight:600;transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-msg{font-size:.88rem;color:var(--ink-2);margin:0 0 16px;min-height:1.4em}
+
+/* feature list */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.flow-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.flow-item::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.flow-item h3{margin:14px 0 8px;font-size:1rem}
+.flow-item p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* article / prose */
+.prose{display:grid;grid-template-columns:1.3fr .7fr;gap:32px}
+.prose article p{color:var(--ink-2);font-size:.98rem}
+.prose article h3{margin:26px 0 8px;font-size:1.12rem}
+.aside-box{background:#eef4fa;border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:sticky;top:88px;height:max-content}
+.aside-box h3{margin:0 0 12px;font-size:1rem}
+.aside-box ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.92rem}
+.aside-box li{margin-bottom:6px}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:16px 18px;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq-q:hover{background:#f5f9fd}
+.faq-q .ic{transition:transform .2s ease;color:var(--brand-2);font-size:1.1rem}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 18px;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{padding-bottom:16px}
+
+/* news ticker */
+.news-list{display:grid;gap:12px}
+.news{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;align-items:flex-start}
+.news time{font-size:.8rem;color:var(--brand-2);font-weight:700;white-space:nowrap;padding-top:3px}
+.news h3{margin:0 0 4px;font-size:.98rem}
+.news p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* stats band */
+.band{background:linear-gradient(100deg,#1f4e79,#2f7fb8);color:#fff;border-radius:18px;padding:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.band strong{display:block;font-size:1.7rem;font-weight:900}
+.band span{font-size:.86rem;color:#d5e6f4}
+
+/* footer */
+footer{background:#12233a;color:#c8d7e5;padding:48px 0 24px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px}
+footer h3{color:#fff;font-size:1rem;margin:0 0 14px}
+footer p{font-size:.9rem;margin:0 0 10px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:8px;font-size:.9rem}
+footer a{color:#c8d7e5}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding-top:18px;font-size:.82rem;color:#93a7ba;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#16202b;color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;z-index:120;
+  transition:all .28s ease;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(18,35,58,.55);display:none;place-items:center;z-index:110;padding:20px;
+}
+.modal-backdrop.show{display:grid}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 10px}
+.modal p{color:var(--ink-2);font-size:.94rem}
+.modal .close{float:right;background:none;border:0;font-size:1.3rem;cursor:pointer;color:#7b8b9a;line-height:1}
+.comment-box{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 18px;font-size:.9rem;color:var(--ink-2)}
+.comment-box.open{max-height:320px;padding:0 18px 16px;overflow:auto}
+.comment-box .c{padding:10px 0;border-top:1px dashed var(--line)}
+
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;display:none;place-items:center;z-index:100;
+  box-shadow:0 8px 20px rgba(31,78,121,.35);transition:transform .18s ease;
+}
+#toTop:hover{transform:translateY(-3px)}
+#toTop.show{display:grid}
+
+/* media */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:44px 0 52px;gap:28px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .prose{grid-template-columns:1fr}
+  .aside-box{position:static}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .search input{width:150px}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:10px 4vw 16px;box-shadow:0 12px 24px rgba(22,32,43,.1);
+  }
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:2px}
+  nav a{padding:11px 12px}
+  .nav-inner{position:relative;flex-wrap:wrap}
+  .search input{width:120px;padding:7px 10px}
+  .g3,.g2,.g4,.flow{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr;padding:24px}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  section{padding:40px 0}
+  .news{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="logo-mark">影</span>强尖电影</a>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">类型解读</a></li>
+        <li><a href="#films">片单推荐</a></li>
+        <li><a href="#method">观影方法</a></li>
+        <li><a href="#essay">深度文论</a></li>
+        <li><a href="#news">影讯速览</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="search">
+        <label for="siteSearch" style="position:absolute;left:-9999px">站内搜索</label>
+        <input id="siteSearch" type="search" placeholder="搜索片名/导演…" autocomplete="off">
+      </div>
+      <button class="burger" id="burger" aria-controls="siteNav" aria-expanded="false">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="kicker">CINEMATIC PERSPECTIVE</span>
+        <h1>强尖电影：<em>强尖电影是什么类型</em>，一次讲清它的叙事张力与观影门槛</h1>
+        <p class="lead">强尖电影并不只是刺激或猎奇的代名词。它指的是一类以高强度心理压力、尖锐议题和有限空间调度为核心的影像实践：把人物逼到选择的边缘，让观众在紧张中重新理解冲突、责任与人性。本页从类型谱系、代表作片单、观影方法到舆论争议，系统梳理强尖电影的观看路径。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#films">查看精选片单</a>
+          <a class="btn btn-ghost" href="#intro">先读类型解读</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="站内速览">
+        <h2>今日强尖电影观察</h2>
+        <div class="hero-thumb">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="强尖电影主题站的开场画面：放映厅中银幕亮起，观众正进入紧张叙事" loading="lazy">
+        </div>
+        <div class="hero-stats">
+          <div><strong>128</strong><span>收录片目</span></div>
+          <div><strong>36</strong><span>深度解析</span></div>
+          <div><strong>9</strong><span>专题策划</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="intro" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">TYPE &amp; DEFINITION</span>
+        <h2>强尖电影是什么类型：四个容易被忽略的识别维度</h2>
+        <p>很多观众把强尖电影简单等同于“紧张刺激”，但真正决定它气质的是结构、视角与伦理站位。理解下面四点，就能判断一部作品是否属于这一谱系。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="强尖电影的高压叙事：昏暗走廊与一束逆光构成的紧张空间" loading="lazy">
+          <div class="card-body">
+            <span class="tag">叙事压力</span>
+            <h3>持续升压的节拍</h3>
+            <p>强尖电影的剧本常以“倒计时”或“不可逆决定”驱动，每一场戏都在压缩人物的选择余地。观众感受到的不是单纯惊吓，而是层层推进的心理压强。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="强尖电影中的双人对手戏：两个人物在强烈侧光下对峙" loading="lazy">
+          <div class="card-body">
+            <span class="tag">空间调度</span>
+            <h3>窄空间里的权力关系</h3>
+            <p>电梯、审讯室、公寓走廊，这类作品偏爱有限空间。空间越小，人物之间的权力差越清晰，镜头调度的每一个移动都在暗示谁掌握主动。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=70" alt="强尖电影的声音设计：电影院内音响与光影构成观影氛围" loading="lazy">
+          <div class="card-body">
+            <span class="tag">声音设计</span>
+            <h3>听觉先于视觉的暗示</h3>
+            <p>强尖电影常用环境音、呼吸声与静默制造不安。声音往往先于画面泄露危险，观众在信息不对称中被迫保持警觉，这正是它的独特观感来源。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=70" alt="强尖电影的伦理议题：观众在影院中面对尖锐冲突的影像" loading="lazy">
+          <div class="card-body">
+            <span class="tag">伦理站位</span>
+            <h3>不肯给出廉价答案</h3>
+            <p>真正成熟的强尖电影不提供简单的善恶分配，而是把代价摊开给观众看。它要求你在离场后仍要回答：如果是我，会怎么选？</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="films">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CURATED LIST</span>
+        <h2>强尖电影片单推荐：按气质筛选的十二部作品</h2>
+        <p>下面的片单按“气质标签”组织，方便你按当下想体验的情绪入口。点击标签即可筛选，卡片支持点赞与收藏，状态会在本页保存。</p>
+      </div>
+
+      <div class="filters" id="tagFilters" role="group" aria-label="按气质筛选片单">
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="心理惊悚">心理惊悚</button>
+        <button class="chip" data-tag="密闭空间">密闭空间</button>
+        <button class="chip" data-tag="社会议题">社会议题</button>
+        <button class="chip" data-tag="法庭对峙">法庭对峙</button>
+      </div>
+      <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+
+      <div class="grid g3" id="filmGrid">
+        <article class="card" data-tag="心理惊悚" data-name="沉默的回廊">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="强尖电影《沉默的回廊》剧照意象：长走廊尽头的一扇紧闭门" loading="lazy">
+          <div class="card-body">
+            <span class="tag">心理惊悚</span>
+            <h3>沉默的回廊</h3>
+            <p>一名调查员在追查旧案时逐渐发现，所有证词都指向自己。影片用大量沉默镜头制造压迫，是强尖电影中“信息错位”叙事的范例。</p>
+            <div class="meta"><span>片长 112 分钟</span><span>社会议题浓度 ★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="42">👍 点赞 <b>42</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“看第二遍才注意到，走廊的灯其实每次都在变。”—— 观片会成员</div>
+            <div class="c">“它不解释，但每一个道具都在说话。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="密闭空间" data-name="第七层停靠">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=70" alt="强尖电影《第七层停靠》剧照意象：夜间电梯厅的冷色照明" loading="lazy">
+          <div class="card-body">
+            <span class="tag">密闭空间</span>
+            <h3>第七层停靠</h3>
+            <p>电梯在无人楼层反复停靠，六名陌生人被迫共享同一段夜晚。强尖电影的空间调度在此被推到极致，人物关系随着楼层变化不断重排。</p>
+            <div class="meta"><span>片长 96 分钟</span><span>密闭空间浓度 ★★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="37">👍 点赞 <b>37</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“群戏调度太漂亮了，谁站在按钮旁边就是权力的隐喻。”</div>
+            <div class="c">“结尾那个不关门的镜头值得反复看。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="社会议题" data-name="证据链">
+          <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=700&q=70" alt="强尖电影《证据链》剧照意象：桌面摊开的案卷与台灯" loading="lazy">
+          <div class="card-body">
+            <span class="tag">社会议题</span>
+            <h3>证据链</h3>
+            <p>围绕一桩旧案的复查展开，影片把程序正义的成本具象化为一次次失败。适合关心强尖电影如何与公共议题对话的观众。</p>
+            <div class="meta"><span>片长 128 分钟</span><span>讨论热度 ★★★★☆</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="51">👍 点赞 <b>51</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“它没有反派，却让人全程屏息。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="法庭对峙" data-name="最后陈述">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="强尖电影《最后陈述》剧照意象：空荡的法庭与斜射的阳光" loading="lazy">
+          <div class="card-body">
+            <span class="tag">法庭对峙</span>
+            <h3>最后陈述</h3>
+            <p>一场庭审、两段证词、一个无法回避的疑点。影片把强尖电影的对峙感集中在语言层面，台词密度极高，适合喜欢文本博弈的观众。</p>
+            <div class="meta"><span>片长 104 分钟</span><span>台词密度 ★★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="28">👍 点赞 <b>28</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“后半段几乎是一口气说完的，太狠了。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="心理惊悚" data-name="回声室">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="强尖电影《回声室》剧照意象：人物在狭窄房间内背对镜头" loading="lazy">
+          <div class="card-body">
+            <span class="tag">心理惊悚</span>
+            <h3>回声室</h3>
+            <p>主角在一段录音里听见了不属于任何人的声音。强尖电影的心理惊悚分支在这里与声音设计深度绑定，耳机观看体验最佳。</p>
+            <div class="meta"><span>片长 98 分钟</span><span>声音设计 ★★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="33">👍 点赞 <b>33</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“一定戴耳机，很多信息藏在环境音里。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="密闭空间" data-name="渡轮十二小时">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=70" alt="强尖电影《渡轮十二小时》剧照意象：夜航渡轮甲板的昏暗灯光" loading="lazy">
+          <div class="card-body">
+            <span class="tag">密闭空间</span>
+            <h3>渡轮十二小时</h3>
+            <p>航程无法中断，疑点无法求证。影片利用交通工具的封闭性，让强尖电影的紧绷感在时间推移中持续加码。</p>
+            <div class="meta"><span>片长 119 分钟</span><span>节奏控制 ★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="45">👍 点赞 <b>45</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“海雾那一场戏把不确定性拍活了。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="社会议题" data-name="无名举报人">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="强尖电影《无名举报人》剧照意象：夜班办公室的电脑屏幕微光" loading="lazy">
+          <div class="card-body">
+            <span class="tag">社会议题</span>
+            <h3>无名举报人</h3>
+            <p>一条匿名线索牵出整条利益链，代价由谁来承担？这是强尖电影最具现实指向性的题材分支，讨论度长期居高不下。</p>
+            <div class="meta"><span>片长 121 分钟</span><span>现实指向 ★★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="60">👍 点赞 <b>60</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“看完想去查资料，这大概就是它的意义。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="法庭对峙" data-name="交叉询问">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=70" alt="强尖电影《交叉询问》剧照意象：室内对坐两方与桌上文件" loading="lazy">
+          <div class="card-body">
+            <span class="tag">法庭对峙</span>
+            <h3>交叉询问</h3>
+            <p>全片九成时间在问与答之间。强尖电影的类型张力被压缩进语速与停顿里，是一场纯粹靠表演支撑的观摩。</p>
+            <div class="meta"><span>片长 93 分钟</span><span>表演强度 ★★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="31">👍 点赞 <b>31</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“演员的呼吸节奏都是戏。”</div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="心理惊悚" data-name="镜面来客">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="强尖电影《镜面来客》剧照意象：镜中倒影与室内阴影重叠" loading="lazy">
+          <div class="card-body">
+            <span class="tag">心理惊悚</span>
+            <h3>镜面来客</h3>
+            <p>当记忆开始自我改写，人物只能靠细节确认自己。强尖电影对主观视角的运用在本片达到一个高峰，适合喜欢解谜的观众。</p>
+            <div class="meta"><span>片长 107 分钟</span><span>反转密度 ★★★★</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-base="26">👍 点赞 <b>26</b></button>
+            <button class="mini save">☆ 收藏</button>
+            <button class="mini comment-btn">评论展开</button>
+          </div>
+          <div class="comment-box">
+            <div class="c">“镜子出现几次？我数到七次。”</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">HOW TO WATCH</span>
+        <h2>强尖电影的正确打开方式：四步观影方法</h2>
+        <p>这类影片对观看状态相当敏感。同样的作品，换一种方式进入，得到的讨论质量完全不同。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-item">
+          <h3>观看前：先看简介，不看评论</h3>
+          <p>强尖电影的信息揭示非常讲究顺序，剧透会直接破坏它的结构设计。先了解时长大致跨度与题材边界，把判断留给自己。</p>
+        </div>
+        <div class="flow-item">
+          <h3>观看中：允许不适，别急着快进</h3>
+          <p>它的不适感正是叙事的一部分。如果节奏让你焦虑，不妨暂停两分钟再看，而不是用倍速把张力抹平。</p>
+        </div>
+        <div class="flow-item">
+          <h3>观看后：记下第一个疑问</h3>
+          <p>强尖电影往往把关键线索放在你忽略的细节里。把第一反应写下来，再回看开头，常会有结构性共鸣。</p>
+        </div>
+        <div class="flow-item">
+          <h3>讨论时：谈感受，也谈位置</h3>
+          <p>比起“好看不好看”，更值得问的是影片站在谁的角度说话。这个位置决定了它真正想谈论的问题。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="essay">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">DEEP READING</span>
+        <h2>影评与文论：为什么强尖电影总在争议中心</h2>
+      </div>
+      <div class="prose">
+        <article>
+          <p>强尖电影之所以常成为争议话题，根本原因在于它处理的是“没有安全答案”的处境。多数商业片的乐趣来自问题被解决，而强尖电影的乐趣来自问题被暴露。它把人物放到信息不全、时间紧迫、代价明确的位置上，让观众与角色共享同一份不确定。</p>
+          <h3>一、类型的边界：它不是一种题材，而是一种强度</h3>
+          <p>把强尖电影视为一种题材并不准确。同一段情节，处理得克制就是社会写实，处理得密闭就是惊悚，处理得口头交锋就是法庭剧。真正让它属于这一谱系的，是叙事持续给人物加压的方式：限定时间、限定空间、限定可选项。观众在结构里被推着走，无从后撤。</p>
+          <p>这也解释了为什么它常常改编自舞台剧或单一场景剧本。空间一旦收窄，人物的每一句话都变成一次决定性动作，容错率下降到近乎为零。此时类型就不再是外部标签，而是影片自身的节拍器。</p>
+          <h3>二、观众的位置：被迫做见证者而非旁观者</h3>
+          <p>强尖电影很少给观众提供安全的旁观角度。镜头往往贴近人物视线，音轨常保留角色自身的呼吸，剪辑则刻意不解释。这种处理让观众不得不承担“在场”的责任：你看到了，你听见了，你必须做出反应。</p>
+          <p>因此，关于强尖电影的讨论常常迅速从影片本身转向现实议题。观众在争论的往往不是电影拍得好不好，而是影片提出的问题该由谁回答。这种溢出效应，正是它被视为严肃表达形式的原因。</p>
+          <h3>三、常见误解：猎奇、煽情与廉价反转</h3>
+          <p>对强尖电影最常见的误解，是把强度等同于猎奇。事实上，强度应当服务于人物的困境呈现；一旦刺激本身变成目的，影片就失去了它最有力的部分。同样，煽情式的道德宣泄和为了逆转而逆转的结尾，都会让积累起来的压力在最后几分钟被草率消耗。</p>
+          <p>判断一部作品是否成立，可以问三个问题：冲突是否来自人物自身的局限？代价是否被具体呈现？结尾是否允许观众保留不同意见？三个问题的答案越坚决，它的完成度通常越高。</p>
+          <h3>四、给新观众的选片建议</h3>
+          <p>如果你刚开始接触这一类作品，建议从节奏中等、场景相对开放的作品入手，例如 courtroom 对峙类或社会议题类。它们依靠对白和事实推进，心理负荷可控。等到适应之后，再进入密闭空间与心理惊悚分支，那时的紧张感会更纯粹，也更容易注意到摄影与声音上的细节设计。</p>
+        </article>
+        <aside class="aside-box">
+          <h3>快速导航</h3>
+          <ul>
+            <li><a href="#intro">强尖电影是什么类型</a></li>
+            <li><a href="#films">强尖电影片单推荐</a></li>
+            <li><a href="#method">观影方法四步走</a></li>
+            <li><a href="#news">影讯速览</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+          <h3 style="margin-top:20px">推荐工具</h3>
+          <button class="btn btn-primary" id="sharePage" style="width:100%;font-size:.9rem">复制本页链接</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">LATEST</span>
+        <h2>影讯速览：强尖电影相关的近期动态</h2>
+        <p>围绕强尖电影的放映活动、专题放映与讨论会信息，帮助你安排本月的观影计划。</p>
+      </div>
+      <div class="news-list">
+        <div class="news">
+          <time datetime="2026-12-01">12-01</time>
+          <div>
+            <h3>冬季强尖电影专题放映启动</h3>
+            <p>为期三周的专题放映将聚焦密闭空间题材，每场映后安排约四十分钟的观众讨论，场地提供无障碍字幕版本。</p>
+          </div>
+        </div>
+        <div class="news">
+          <time datetime="2026-11-26">11-26</time>
+          <div>
+            <h3>《证据链》修复版重新上线</h3>
+            <p>修复版本对音轨做了重新混录，低环境部分的层次更加清晰，适合初次接触强尖电影的观众建立声音敏感度。</p>
+          </div>
+        </div>
+        <div class="news">
+          <time datetime="2026-11-18">11-18</time>
+          <div>
+            <h3>影评人圆桌：强度与伦理的边界</h3>
+            <p>六位影评人就“强尖电影是否需要给出立场”展开讨论，现场记录已整理为专题长文，欢迎在站内翻阅。</p>
+          </div>
+        </div>
+        <div class="news">
+          <time datetime="2026-11-09">11-09</time>
+          <div>
+            <h3>青年导演短片计划开启报名</h3>
+            <p>征集以强尖电影叙事结构为方向的短片方案，评审看重结构完整度与人物动机，而非惊吓元素的使用多少。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band" aria-label="站内数据">
+        <div><strong>128</strong><span>已收录强尖电影片目</span></div>
+        <div><strong>36</strong><span>原创深度解析文章</span></div>
+        <div><strong>9</strong><span>年度主题放映策划</span></div>
+        <div><strong>2.4 万</strong><span>影迷累计讨论条目</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题：关于强尖电影你可能想知道的</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">强尖电影适合什么样的观众？<span class="ic">+</span></button>
+          <div class="faq-a"><p>适合能够接受持续心理压力、愿意在观影后继续思考人物处境的观众。它对注意力要求较高，中途频繁中断会明显削弱体验。如果你更偏爱轻松解压的观影方式，可以先从社会议题分支入手，循序渐进。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">强尖电影和普通惊悚片的区别在哪里？<span class="ic">+</span></button>
+          <div class="faq-a"><p>普通惊悚片多以悬念钩子和突发惊吓作为推进手段，观众的位置偏向被动接受。强尖电影更看重人物在限定条件下的选择，压力来自结构而非镜头突然切换，讨论空间也更大。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在哪里可以看到这些作品？<span class="ic">+</span></button>
+          <div class="faq-a"><p>站内片单提供的是气质与结构上的推荐，实际可用渠道会随平台版权变化。建议优先选择正版放映活动或已授权的流媒体平台，并留意版本时长与字幕信息。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">看强尖电影需要提前了解背景吗？<span class="ic">+</span></button>
+          <div class="faq-a"><p>多数作品并不依赖外部知识，影片会在展开过程中自行交代必要前提。唯一的建议是提前确认时长与题材边界，避免在不适的状态下勉强观看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">怎样向朋友推荐而不剧透？<span class="ic">+</span></button>
+          <div class="faq-a"><p>可以只描述结构特征，例如“全程在一个晚上发生”“九成时间在对话”，而不涉及具体揭示内容。本页的片单卡片正是按这种方式撰写简短介绍，方便直接分享。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>强尖电影</h3>
+        <p>一个围绕强尖电影这一影像类型的主题站，关注叙事结构、空间调度、声音设计与现实议题之间的连接，为影迷提供可反复查阅的片单与文论。</p>
+        <p>我们相信，好的观看方式与好的作品同样重要。</p>
+      </div>
+      <div>
+        <h3>栏目</h3>
+        <ul>
+          <li><a href="#intro">类型解读</a></li>
+          <li><a href="#films">片单推荐</a></li>
+          <li><a href="#method">观影方法</a></li>
+          <li><a href="#essay">深度文论</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>专题</h3>
+        <ul>
+          <li><a href="#news">影讯速览</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#films">心理惊悚片单</a></li>
+          <li><a href="#films">密闭空间片单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与讨论</h3>
+        <p>欢迎在片单卡片下展开评论，或把本页链接分享给同样关注强尖电影的朋友。</p>
+        <button class="btn btn-primary" id="sharePage2" style="font-size:.86rem;padding:9px 18px">复制链接分享</button>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 强尖电影 · 影迷主题站</span>
+      <span>内容为类型解读与观影交流用途，请支持正版放映</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">&times;</button>
+    <h3 id="modalTitle">投稿与反馈</h3>
+    <p id="modalText">感谢你对强尖电影专题的关注。你可以把推荐片目、观片笔记或勘误信息发送给我们，审核后会纳入后续的片单更新。</p>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="modalOk" style="padding:9px 18px;font-size:.88rem">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var doc = document;
+
+  /* 移动端导航折叠 */
+  var burger = doc.getElementById('burger');
+  var nav = doc.getElementById('siteNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航当前态 */
+  var navLinks = [].slice.call(doc.querySelectorAll('#siteNav a'));
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* 标签筛选 + 搜索过滤 */
+  var chips = [].slice.call(doc.querySelectorAll('#tagFilters .chip'));
+  var cards = [].slice.call(doc.querySelectorAll('#filmGrid > .card'));
+  var searchInput = doc.getElementById('siteSearch');
+  var searchMsg = doc.getElementById('searchMsg');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = (currentTag === 'all') || (tag === currentTag);
+      var qOk = !q || name.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var parts = [];
+    if(currentTag !== 'all') parts.push('气质：' + currentTag);
+    if(q) parts.push('关键词：“' + searchInput.value.trim() + '”');
+    searchMsg.textContent = parts.length
+      ? '当前筛选 ' + parts.join('，') + '，共匹配 ' + visible + ' 部作品。' + (visible ? '' : '可尝试换一个关键词或点击“全部”。')
+      : '';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  var timer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(applyFilter, 160);
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞与收藏 */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like');
+    var saveBtn = card.querySelector('.save');
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var base = parseInt(likeBtn.getAttribute('data-base'), 10) || 0;
+        var numEl = likeBtn.querySelector('b');
+        if(likeBtn.classList.contains('liked')){
+          likeBtn.classList.remove('liked');
+          numEl.textContent = base;
+        } else {
+          likeBtn.classList.add('liked');
+          numEl.textContent = base + 1;
+        }
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var on = saveBtn.classList.toggle('saved');
+        saveBtn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+        toast(on ? '已加入收藏，本页可随时找回' : '已取消收藏');
+      });
+    }
+  });
+
+  /* 评论展开 */
+  doc.querySelectorAll('.comment-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var box = card.querySelector('.comment-box');
+      var open = box.classList.toggle('open');
+      btn.textContent = open ? '收起评论' : '评论展开';
+    });
+  });
+
+  /* FAQ 折叠 */
+  doc.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* Toast */
+  var toastEl = doc.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 / 分享 */
+  function copyLink(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('链接已复制，去分享给朋友吧');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = doc.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    doc.body.appendChild(ta);
+    ta.select();
+    try{ doc.execCommand('copy'); toast('链接已复制，去分享给朋友吧'); }
+    catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+    doc.body.removeChild(ta);
+  }
+  doc.getElementById('sharePage').addEventListener('click', copyLink);
+  doc.getElementById('sharePage2').addEventListener('click', function(){
+    copyLink();
+    openModal('分享与投稿', '链接已复制。你也可以把推荐片目写下来发给我们，帮助更多影迷找到合适的强尖电影入口。');
+  });
+
+  /* 弹窗 */
+  var modal = doc.getElementById('modal');
+  var modalTitle = doc.getElementById('modalTitle');
+  var modalText = doc.getElementById('modalText');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.classList.add('show');
+  }
+  doc.getElementById('modalClose').addEventListener('click', function(){ modal.classList.remove('show'); });
+  doc.getElementById('modalOk').addEventListener('click', function(){
+    modal.classList.remove('show');
+    toast('已收到你的反馈');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('show');
+  });
+  doc.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modal.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  var toTop = doc.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/#website",
+      "name":"强尖电影",
+      "url":"https://example.com/",
+      "inLanguage":"zh-CN",
+      "description":"强尖电影主题站，解析强尖电影的类型特征、叙事结构与观影指南，汇集片单推荐、影评观点与观众讨论。",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://example.com/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"WebPage",
+      "@id":"https://example.com/#webpage",
+      "url":"https://example.com/",
+      "name":"强尖电影_强尖电影是什么类型_电影叙事与观影指南",
+      "isPartOf":{"@id":"https://example.com/#website"},
+      "inLanguage":"zh-CN",
+      "datePublished":"2026-12-03",
+      "dateModified":"2026-12-03",
+      "description":"强尖电影主题站，解析强尖电影的类型特征、叙事结构与观影指南，汇集片单推荐、影评观点与观众讨论。"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://example.com/#faq",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"强尖电影适合什么样的观众？",
+          "acceptedAnswer":{"@type":"Answer","text":"适合能够接受持续心理压力、愿意在观影后继续思考人物处境的观众。它对注意力要求较高，中途频繁中断会明显削弱体验。"}
+        },
+        {
+          "@type":"Question",
+          "name":"强尖电影和普通惊悚片的区别在哪里？",
+          "acceptedAnswer":{"@type":"Answer","text":"普通惊悚片多以悬念钩子和突发惊吓作为推进手段；强尖电影更看重人物在限定条件下的选择，压力来自结构而非镜头突然切换。"}
+        },
+        {
+          "@type":"Question",
+          "name":"看强尖电影需要提前了解背景吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"多数作品并不依赖外部知识，影片会在展开过程中自行交代必要前提，建议提前确认时长与题材边界。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
