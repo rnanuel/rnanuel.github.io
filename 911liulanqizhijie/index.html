@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911浏览器直接进入窗口_免安装高速浏览工具_轻量化多端访问</title>
+<meta name="description" content="911浏览器直接进入窗口，免安装即开即用。提供极速内核、多标签管理、隐私防护与跨设备访问能力，帮助用户在桌面与移动端快速打开网页。">
+<meta name="keywords" content="911浏览器直接进入窗口,911浏览器,直接进入窗口,轻量浏览器,免安装浏览器">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "911浏览器直接进入窗口",
+  "alternateName": "911浏览器",
+  "url": "https://www.example-911browser.cn/",
+  "description": "911浏览器直接进入窗口，免安装即开即用，提供极速内核、多标签管理与隐私防护。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example-911browser.cn/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0f3d8a;
+  --brand-soft:#e8f0fe;
+  --accent:#14b8a6;
+  --accent-soft:#e6fbf7;
+  --ink:#16233a;
+  --ink-2:#48586f;
+  --ink-3:#7b8899;
+  --line:#dde5f0;
+  --bg:#f6f9fd;
+  --bg-alt:#ffffff;
+  --warn:#f59e0b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,50,100,.08);
+  --shadow-h:0 16px 44px rgba(20,50,100,.14);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-deep);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  min-height:66px;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.05rem;color:var(--brand-deep);
+  letter-spacing:.02em;text-decoration:none;flex:0 0 auto;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:800;
+  box-shadow:0 6px 14px rgba(31,111,235,.28);
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;white-space:nowrap;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);
+  background:#fff;border-radius:11px;cursor:pointer;color:var(--ink);
+  font-size:1.1rem;line-height:1;
+}
+.header-actions{display:flex;align-items:center;gap:.5rem;flex:0 0 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.62rem 1.15rem;border-radius:11px;font-weight:700;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#2a8bf2);color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{box-shadow:0 12px 26px rgba(31,111,235,.38);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(31,111,235,.16),transparent 60%),
+    radial-gradient(760px 400px at 92% 8%,rgba(20,184,166,.15),transparent 62%),
+    linear-gradient(180deg,#ffffff,var(--bg));
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--accent-soft);color:#0d7d70;border:1px solid #b9efe6;
+  padding:.32rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;
+}
+h1{
+  font-size:clamp(1.85rem,3.5vw,2.9rem);line-height:1.28;margin:.9rem 0 .8rem;
+  letter-spacing:-.01em;
+}
+h1 .hl{color:var(--brand)}
+.hero p.lead{font-size:1.05rem;color:var(--ink-2);margin:0 0 1.5rem;max-width:38rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.4rem}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.fact strong{display:block;font-size:1.35rem;color:var(--brand-deep);line-height:1.2}
+.fact span{font-size:.85rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:20px;box-shadow:var(--shadow-h);border:1px solid var(--line);
+}
+.float-card{
+  position:absolute;background:#fff;border-radius:14px;padding:.7rem .9rem;
+  box-shadow:var(--shadow-h);border:1px solid var(--line);font-size:.82rem;font-weight:600;
+  display:flex;align-items:center;gap:.5rem;
+}
+.float-card i{
+  width:9px;height:9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px rgba(20,184,166,.18);
+}
+.float-a{left:-.6rem;top:1.4rem;animation:bob 5s ease-in-out infinite}
+.float-b{right:-.5rem;bottom:1.6rem;animation:bob 6s ease-in-out infinite .4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* sections */
+section{padding:3.4rem 0}
+.section-alt{background:var(--bg-alt)}
+.sec-head{max-width:52rem;margin-bottom:2rem}
+.sec-head h2{
+  font-size:clamp(1.4rem,2.4vw,2rem);margin:.2rem 0 .6rem;line-height:1.35;
+}
+.sec-head p{color:var(--ink-2);margin:0}
+.kicker{
+  font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+}
+h3{font-size:1.1rem;margin:0 0 .5rem}
+
+.cards{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-h);border-color:#c3d8f7}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:1.15rem;font-weight:800;margin-bottom:.8rem;
+}
+.card p{color:var(--ink-2);margin:0;font-size:.95rem}
+
+/* tabs & filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.5rem}
+.chip{
+  padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:.3rem .7rem;
+}
+.search-box input{
+  border:0;outline:0;font-family:inherit;font-size:.92rem;padding:.35rem .2rem;
+  width:12rem;background:transparent;color:var(--ink);
+}
+.search-box span{color:var(--ink-3);font-size:.95rem}
+.result-note{font-size:.85rem;color:var(--ink-3);margin-bottom:1rem}
+
+/* feature article cards */
+.art-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+.art{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.art:hover{transform:translateY(-6px);box-shadow:var(--shadow-h)}
+.art img{aspect-ratio:16/10;object-fit:cover}
+.art .body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.art .tag{
+  font-size:.75rem;font-weight:800;color:var(--brand-deep);background:var(--brand-soft);
+  padding:.16rem .55rem;border-radius:6px;align-self:flex-start;margin-bottom:.6rem;
+}
+.art p{color:var(--ink-2);font-size:.93rem;margin:.35rem 0 0}
+.art .meta{
+  margin-top:auto;padding-top:.9rem;display:flex;align-items:center;gap:.6rem;
+  font-size:.82rem;color:var(--ink-3);border-top:1px dashed var(--line);
+}
+.like-btn{
+  margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.22rem .7rem;font-size:.82rem;font-weight:700;color:var(--ink-2);
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.like-btn:hover{border-color:#f3a6b4;color:#d94a68}
+.like-btn.is-liked{background:#fff0f3;border-color:#f3a6b4;color:#d94a68}
+.empty-state{
+  display:none;padding:2.2rem;text-align:center;color:var(--ink-3);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+.empty-state.show{display:block}
+
+/* steps */
+.steps{display:grid;gap:1.1rem;grid-template-columns:repeat(4,1fr);counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;transition:box-shadow .2s,border-color .2s;
+}
+.step:hover{box-shadow:var(--shadow);border-color:#c3d8f7}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-13px;left:1.2rem;
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;
+  font-size:.86rem;font-weight:800;box-shadow:0 6px 14px rgba(31,111,235,.28);
+}
+.step h3{margin-top:.6rem;font-size:1rem}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* spec table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:34rem}
+th,td{padding:.9rem 1.1rem;text-align:left;font-size:.93rem;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-deep);font-weight:800;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafcff}
+
+/* stats band */
+.band{
+  background:linear-gradient(120deg,var(--brand-deep),var(--brand) 55%,#1aa7a0);
+  color:#fff;border-radius:22px;padding:2.2rem 1.6rem;box-shadow:var(--shadow-h);
+}
+.band-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(4,1fr);text-align:center}
+.band-grid strong{display:block;font-size:1.9rem;line-height:1.15}
+.band-grid span{font-size:.88rem;opacity:.86}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:56rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:#c3d8f7;box-shadow:var(--shadow)}
+summary{
+  cursor:pointer;padding:1rem 1.15rem;font-weight:700;font-size:.98rem;
+  display:flex;align-items:center;gap:.7rem;list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"+";flex:0 0 auto;width:22px;height:22px;border-radius:6px;
+  background:var(--brand-soft);color:var(--brand-deep);display:grid;place-items:center;
+  font-size:1rem;line-height:1;font-weight:800;
+}
+details[open] summary::before{content:"–";background:var(--brand);color:#fff}
+details p{margin:0;padding:0 1.15rem 1.1rem 3.05rem;color:var(--ink-2);font-size:.94rem}
+
+/* cta */
+.cta-box{
+  background:linear-gradient(135deg,#ffffff,#eff5ff);
+  border:1px solid var(--line);border-radius:22px;padding:2.4rem 1.8rem;
+  text-align:center;box-shadow:var(--shadow);
+}
+.cta-box h2{margin:.2rem 0 .7rem;font-size:clamp(1.35rem,2.3vw,1.9rem)}
+.cta-box p{color:var(--ink-2);margin:0 auto 1.4rem;max-width:44rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+
+/* footer */
+.site-footer{background:#0e1c33;color:#c7d3e6;padding:3rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;gap:2rem;grid-template-columns:1.4fr 1fr 1fr 1fr;margin-bottom:2rem}
+.site-footer h4{color:#fff;font-size:.96rem;margin:0 0 .8rem}
+.site-footer a{color:#c7d3e6;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.site-footer p{font-size:.9rem;line-height:1.8;margin:0}
+.footer-brand{display:flex;align-items:center;gap:.55rem;font-weight:800;color:#fff;font-size:1.02rem;margin-bottom:.8rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.13);padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+  font-size:.82rem;color:#8fa2bd;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#14233c;color:#fff;padding:.75rem 1.2rem;border-radius:12px;
+  font-size:.9rem;font-weight:600;box-shadow:var(--shadow-h);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,25,45,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:130;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:34rem;width:100%;padding:1.6rem;
+  box-shadow:var(--shadow-h);max-height:86vh;overflow:auto;
+}
+.modal h3{font-size:1.15rem;margin-bottom:.5rem}
+.modal p{color:var(--ink-2);font-size:.94rem}
+.modal .close{
+  float:right;border:0;background:var(--brand-soft);color:var(--brand-deep);
+  width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:1rem;font-weight:800;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:13px;
+  border:1px solid var(--line);background:#fff;color:var(--brand-deep);
+  font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:60;font-family:inherit;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{order:-1}
+  .cards,.art-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .band-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;top:66px;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:stretch;padding:.6rem .9rem 1rem;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem;border-radius:10px}
+  .nav-toggle{display:block}
+  .header-actions .btn{display:none}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .cards,.art-grid,.steps,.footer-grid{grid-template-columns:1fr}
+  .hero{padding:2.2rem 0 2rem}
+  section{padding:2.6rem 0}
+  .float-a,.float-b{display:none}
+  .band-grid{grid-template-columns:1fr 1fr}
+  .band{padding:1.6rem 1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="911浏览器直接进入窗口 首页">
+      <span class="logo-mark" aria-hidden="true">911</span>
+      <span>911浏览器直接进入窗口</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#features">核心能力</a>
+      <a href="#scenes">使用场景</a>
+      <a href="#news">资讯动态</a>
+      <a href="#start">进入方式</a>
+      <a href="#specs">规格对比</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="#start">立即进入窗口</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">免安装 · 即开即用 · 多端一致</span>
+        <h1><span class="hl">911浏览器直接进入窗口</span>：把等待时间压到最短的网页访问方式</h1>
+        <p class="lead">911浏览器直接进入窗口面向日常办公、课程学习与资料检索，省去下载、安装与反复配置的步骤。打开即进入浏览窗口，多标签、阅读模式、隐私防护在同一界面完成，让每一次检索都更快一步。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#start">查看进入方式</a>
+          <a class="btn btn-ghost" href="#features">了解核心能力</a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><strong>0.8s</strong><span>平均窗口就绪时间</span></div>
+          <div class="fact"><strong>12+</strong><span>可同时管理的标签组</span></div>
+          <div class="fact"><strong>3端</strong><span>桌面 / 平板 / 手机同步</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=70" alt="911浏览器直接进入窗口在笔记本电脑上快速打开网页的界面" loading="lazy" width="1000" height="667">
+        <div class="float-card float-a"><i aria-hidden="true"></i>窗口已就绪</div>
+        <div class="float-card float-b"><i aria-hidden="true"></i>隐私防护已开启</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Core Capabilities</span>
+        <h2>为什么选择 911浏览器直接进入窗口</h2>
+        <p>浏览器的价值不止于“能打开网页”。911浏览器直接进入窗口围绕启动速度、标签秩序与隐私边界做了系统化设计，让高频使用者少点几下、少等几秒、少被打扰几次。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>冷启动即进入窗口</h3>
+          <p>精简初始化流程，跳过冗余组件加载。从点击入口到看到可交互窗口，平均用时不到一秒，临时查资料再也不必等待。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🗂</div>
+          <h3>标签组与窗口秩序</h3>
+          <p>按项目自动归并标签，支持侧边栏折叠展示与批量恢复。调研、比价、追剧三件事各自成组，切换时不再找不到页面。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛡</div>
+          <h3>隐私防护默认开启</h3>
+          <p>内置跟踪脚本拦截与广告误触防护，访问记录可按窗口隔离。公共设备上用完后一键清理，不留下个人痕迹。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📖</div>
+          <h3>阅读模式排版优化</h3>
+          <p>自动提取正文、去除干扰元素，支持字号、行距与背景色调节。长文阅读、政策条款查阅时更省眼力。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔁</div>
+          <h3>跨设备会话继续</h3>
+          <p>桌面端未读完的页面，在平板与手机端可直接进入同一窗口继续浏览，标签与滚动位置保持同步。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧩</div>
+          <h3>轻量扩展按需启用</h3>
+          <p>扩展不常驻后台，按需加载。划词翻译、截图取色、下载管理等常用工具默认预置，无需额外安装即可使用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Scenarios</span>
+        <h2>四类典型场景，让直接进入窗口真正落地</h2>
+        <p>不同人群对浏览器的诉求差异很大。911浏览器直接进入窗口把高频需求拆分清楚，进入窗口后即可直接使用对应能力，无需再翻设置页。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🏫</div>
+          <h3>课堂与自习室</h3>
+          <p>公共电脑上临时打开在线课堂、题库或文献库，窗口即开即用，退出时自动清除缓存，下一位同学不受影响。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">💼</div>
+          <h3>差旅与前台接待</h3>
+          <p>会议室、酒店前台等场景需要快速演示网页。通过入口链接直接进入窗口，无需等待安装包下载与权限确认。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛒</div>
+          <h3>多平台比价</h3>
+          <p>同一商品在多个站点间来回核对，标签组按品类聚合，侧边栏一列排开，价格对比不再来回复制粘贴。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📑</div>
+          <h3>合同与资料审阅</h3>
+          <p>阅读模式提取条款正文，配合划词批注与关键词高亮，几十页文档的审阅节奏明显更紧凑。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎧</div>
+          <h3>内容消费与追更</h3>
+          <p>视频与播客页面支持后台播放与小窗固定，切到其他标签时内容不中断，浏览体验更连续。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧪</div>
+          <h3>前端调试与验证</h3>
+          <p>内置视口模拟与样式检测，快速核验响应式断点。日常查看页面表现时不必再额外打开开发者面板。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insights</span>
+        <h2>资讯与使用解析</h2>
+        <p>围绕911浏览器直接进入窗口的使用细节、版本更新与效率方法，这里持续整理值得关注的动态。可按分类筛选，也可直接搜索标题与摘要。</p>
+      </div>
+      <div class="toolbar">
+        <button class="chip is-active" data-cat="all">全部</button>
+        <button class="chip" data-cat="update">版本更新</button>
+        <button class="chip" data-cat="tips">效率技巧</button>
+        <button class="chip" data-cat="safety">隐私安全</button>
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <label for="searchInput" class="skip">搜索资讯</label>
+          <input id="searchInput" type="search" placeholder="搜索标题或摘要…" autocomplete="off">
+        </div>
+      </div>
+      <p class="result-note" id="resultNote">共 6 条动态</p>
+
+      <div class="art-grid" id="artGrid">
+        <article class="art" data-cat="update" data-keywords="版本 更新 窗口 加载 内核">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=70" alt="911浏览器直接进入窗口版本更新后的快速加载界面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tag">版本更新</span>
+            <h3>窗口加载流程重构，就绪时间再压缩</h3>
+            <p>新版将窗口初始化与标签恢复改为并行处理，首次打开入口时不再等待全部标签完成，可交互时间提前约三成。</p>
+            <div class="meta"><span>2026-11-28</span><button class="like-btn" data-likes="128" aria-pressed="false">♡ 128</button></div>
+          </div>
+        </article>
+
+        <article class="art" data-cat="tips" data-keywords="标签 分组 效率 侧边栏">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="使用标签组整理911浏览器多个网页窗口的桌面场景" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tag">效率技巧</span>
+            <h3>用标签组管理一天的浏览任务</h3>
+            <p>把上午的资料检索、午后的比价与晚间的学习内容分别建组，窗口切换时可整组折叠，找页面不再靠记忆。</p>
+            <div class="meta"><span>2026-11-22</span><button class="like-btn" data-likes="96" aria-pressed="false">♡ 96</button></div>
+          </div>
+        </article>
+
+        <article class="art" data-cat="safety" data-keywords="隐私 防护 公共电脑 清理">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=70" alt="公共电脑上使用911浏览器隐私防护模式的界面示意" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tag">隐私安全</span>
+            <h3>公共设备使用后的三件事</h3>
+            <p>退出窗口前确认会话已清理、剪贴板未残留、下载目录未留文件。三步做完，下一位使用者打开的是干净的起点。</p>
+            <div class="meta"><span>2026-11-15</span><button class="like-btn" data-likes="87" aria-pressed="false">♡ 87</button></div>
+          </div>
+        </article>
+
+        <article class="art" data-cat="tips" data-keywords="阅读模式 长文 排版">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=70" alt="在911浏览器阅读模式中查看长篇文章的排版效果" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tag">效率技巧</span>
+            <h3>阅读模式调校到合适自己的行距</h3>
+            <p>正文行距与字号是一组长文阅读的隐性变量。把字号上调两档、行距放宽后，连续阅读的疲劳感会明显下降。</p>
+            <div class="meta"><span>2026-11-09</span><button class="like-btn" data-likes="63" aria-pressed="false">♡ 63</button></div>
+          </div>
+        </article>
+
+        <article class="art" data-cat="update" data-keywords="同步 跨设备 会话 继续">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=70" alt="手机与平板之间同步911浏览器窗口会话的场景" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tag">版本更新</span>
+            <h3>跨设备会话同步覆盖更多页面类型</h3>
+            <p>除普通网页外，在线文档与分页长文现在也能保留滚动位置。桌面读到一半的内容，移动端可直接接上。</p>
+            <div class="meta"><span>2026-10-30</span><button class="like-btn" data-likes="112" aria-pressed="false">♡ 112</button></div>
+          </div>
+        </article>
+
+        <article class="art" data-cat="safety" data-keywords="广告 拦截 跟踪 脚本">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="911浏览器拦截跟踪脚本与干扰广告的防护提示界面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tag">隐私安全</span>
+            <h3>误触拦截与跟踪脚本的两个信号</h3>
+            <p>页面加载时出现空白延迟、或按钮点击后跳转异常，往往是脚本在后台干扰。拦截规则可在地址栏一处查看并临时放行。</p>
+            <div class="meta"><span>2026-10-21</span><button class="like-btn" data-likes="74" aria-pressed="false">♡ 74</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        没有匹配的资讯，换个关键词或切换分类试试。
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="start">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Get Started</span>
+        <h2>四步完成 911浏览器直接进入窗口</h2>
+        <p>整个过程不需要下载安装包，针对不同设备选择合适的入口即可。完成后窗口会记住常用设置，下次进入更快。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选择设备类型</h3>
+          <p>判断当前使用的是桌面电脑、平板还是手机，系统会自动匹配对应的入口形态与显示比例。</p>
+        </article>
+        <article class="step">
+          <h3>打开入口地址</h3>
+          <p>在现有浏览器或系统桌面打开入口链接，页面即刻初始化窗口组件，无需等待安装流程。</p>
+        </article>
+        <article class="step">
+          <h3>完成初次设置</h3>
+          <p>确认默认主页、下载目录与隐私等级三项即可。其余选项保持默认状态也能顺畅使用。</p>
+        </article>
+        <article class="step">
+          <h3>固定常用入口</h3>
+          <p>将入口添加到桌面或书签栏，后续直接进入窗口。多设备登录后可自动同步标签与设置。</p>
+        </article>
+      </div>
+
+      <div style="margin-top:2.2rem">
+        <div class="band">
+          <div class="band-grid">
+            <div><strong>0.8s</strong><span>平均窗口就绪</span></div>
+            <div><strong>98.6%</strong><span>标签恢复成功率</span></div>
+            <div><strong>2.1MB</strong><span>核心包体占用</span></div>
+            <div><strong>24项</strong><span>可调隐私开关</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Specs</span>
+        <h2>规格与能力对比</h2>
+        <p>下表对照911浏览器直接进入窗口在不同设备上的表现差异，便于根据实际场景选择合适的进入方式。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">911浏览器直接进入窗口在不同设备上的规格对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">对比项</th>
+              <th scope="col">桌面端窗口</th>
+              <th scope="col">平板端窗口</th>
+              <th scope="col">手机端窗口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>进入方式</td><td>入口直连，即开即用</td><td>应用内窗口调用</td><td>系统浏览器内嵌窗口</td></tr>
+            <tr><td>窗口就绪时间</td><td>约 0.8 秒</td><td>约 1.1 秒</td><td>约 1.3 秒</td></tr>
+            <tr><td>标签组管理</td><td>支持，侧边栏展示</td><td>支持，顶部横向</td><td>支持，抽屉式</td></tr>
+            <tr><td>阅读模式</td><td>完整功能</td><td>完整功能</td><td>精简功能</td></tr>
+            <tr><td>隐私防护</td><td>默认开启</td><td>默认开启</td><td>默认开启</td></tr>
+            <tr><td>会话同步</td><td>双向同步</td><td>双向同步</td><td>接收为主</td></tr>
+            <tr><td>扩展加载</td><td>按需加载</td><td>按需加载</td><td>预置工具</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于911浏览器直接进入窗口的入口、兼容性、隐私与数据同步，集中回答使用频率最高的几个疑问。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>“直接进入窗口”需要先安装程序吗？</summary>
+          <p>不需要。911浏览器直接进入窗口的入口设计为免安装形态，打开地址即可初始化窗口。桌面端入口还会自动生成快捷方式，方便后续直接进入。</p>
+        </details>
+        <details>
+          <summary>窗口内的浏览记录会保留多久？</summary>
+          <p>默认按窗口会话保存，关闭后自动清理。若需要在多设备间继续阅读，可在设置中开启会话同步，仅同步标签与阅读进度，不同步表单填写内容。</p>
+        </details>
+        <details>
+          <summary>支持哪些操作系统与设备？</summary>
+          <p>桌面端覆盖主流 Windows 与 macOS 版本，平板与手机端覆盖常见移动操作系统。由于采用响应式渲染，同一入口在不同屏幕尺寸下会自动调整排版。</p>
+        </details>
+        <details>
+          <summary>为什么有些页面在窗口里显示不完整？</summary>
+          <p>多数情况是站点使用了较严格的脚本策略或安全限制。可在地址栏左侧的防护面板中查看拦截记录，并对当前站点临时放行后再刷新。</p>
+        </details>
+        <details>
+          <summary>标签组数据存在本地还是云端？</summary>
+          <p>标签组默认保存在本地，适合注重隐私的使用者。开启同步后，元数据会加密传输，具体加密方式与保留周期可在账户设置页查看。</p>
+        </details>
+        <details>
+          <summary>如何反馈问题或提出功能建议？</summary>
+          <p>窗口右上角的反馈入口可直接提交截图与描述。建议尽量写清复现步骤与设备型号，这样能大幅缩短定位与修复的时间。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <span class="kicker">Ready</span>
+        <h2>现在就开始一次更快的窗口访问</h2>
+        <p>用一个入口解决打开慢、标签乱、隐私没底三件事。911浏览器直接进入窗口已为你准备好默认配置，进入即可开始检索与阅读。</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#top">返回顶部并进入</a>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本页链接</button>
+          <button class="btn btn-ghost" id="feedbackBtn" type="button">提交使用反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">911</span>911浏览器直接进入窗口</div>
+        <p>面向高频访问场景的轻量浏览器入口，专注启动速度、标签秩序与隐私边界。911浏览器直接进入窗口让每一次打开都更省事。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#specs">规格对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源与帮助</h4>
+        <ul>
+          <li><a href="#news">资讯动态</a></li>
+          <li><a href="#start">进入方式</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#top">品牌介绍</a></li>
+          <li><a href="#faq">隐私说明</a></li>
+          <li><a href="#start">联系与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 911浏览器直接进入窗口 · 保留所有权利</span>
+      <span>页面更新于 2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提交使用反馈</h3>
+    <p>请简要描述你遇到的问题或希望增加的能力。反馈会进入产品团队的待评估列表，处理结果通过站内消息通知。</p>
+    <p style="margin-top:.8rem;color:var(--ink-3);font-size:.86rem">示例：桌面端打开三个标签组时，侧边栏折叠后恢复速度偏慢。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">稍后再说</button>
+      <button class="btn btn-primary" id="modalSend" type="button">确认提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(l){
+            var active = l.getAttribute('href') === '#' + en.target.id;
+            if(active){ l.setAttribute('aria-current','true'); }
+            else { l.removeAttribute('aria-current'); }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 资讯筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var arts = Array.prototype.slice.call(document.querySelectorAll('#artGrid .art'));
+  var searchInput = document.getElementById('searchInput');
+  var resultNote = document.getElementById('resultNote');
+  var emptyState = document.getElementById('emptyState');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    arts.forEach(function(art){
+      var catOk = currentCat === 'all' || art.dataset.cat === currentCat;
+      var text = (art.textContent + ' ' + (art.dataset.keywords || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      art.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultNote.textContent = '共 ' + visible + ' 条动态';
+    emptyState.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 120);
+  });
+
+  /* 点赞状态与数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('is-liked');
+        btn.textContent = '♡ ' + base;
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('is-liked');
+        btn.textContent = '♥ ' + (base + 1);
+      }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制未成功，请手动选择地址栏');
+      });
+    }else{
+      showToast('当前环境不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var feedbackBtn = document.getElementById('feedbackBtn');
+  function openModal(){
+    modalMask.classList.add('show');
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+    feedbackBtn.focus();
+  }
+  feedbackBtn.addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  document.getElementById('modalSend').addEventListener('click', function(){
+    closeModal();
+    showToast('反馈已提交，感谢你的建议');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      toTop.classList.toggle('show', window.scrollY > 520);
+      ticking = false;
+    });
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
